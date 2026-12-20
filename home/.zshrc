@@ -25,6 +25,8 @@ export BUN_INSTALL="$HOME/.bun"
 typeset -U path
 [[ -d "$HOME/.local/bin" ]] && path=("$HOME/.local/bin" $path)
 [[ -d "$BUN_INSTALL/bin" ]] && path=("$BUN_INSTALL/bin" $path)
+# The OpenCode installer puts its binary here.
+[[ -d "$HOME/.opencode/bin" ]] && path=("$HOME/.opencode/bin" $path)
 #endregion PATH
 
 #region oh-my-zsh settings (must be set before oh-my-zsh.sh is sourced)
@@ -94,3 +96,8 @@ antidote load "${ZDOTDIR:-$HOME}/.zsh_plugins.post.txt"
 
 # Don't let a missing optional file above make the shell start with an error code.
 true
+
+# Vercel AI Gateway key, restricted to Token Pass. The value lives in ~/.secrets, never in this repo.
+if [[ -s "$HOME/.secrets/ai-gateway-token" ]]; then
+  export AI_GATEWAY_API_KEY="$(tr -d '\r\n' < "$HOME/.secrets/ai-gateway-token")"
+fi
