@@ -48,6 +48,14 @@ fi
 has tree || alias tree="find . -print | sed -e 's;[^/]*/;|____;g;s;____|; |;g'"
 #endregion Listing
 
+#region No terminal (coding agents, scripts)
+# common-aliases makes these ask before overwriting or deleting. Coding agents
+# load this file too, but nobody can answer there, so the command hangs forever.
+if [[ ! -t 0 ]]; then
+  unalias rm cp mv 2>/dev/null
+fi
+#endregion No terminal (coding agents, scripts)
+
 #region macOS only
 if is-macos; then
   alias gk="open /Applications/GitKraken.app"
