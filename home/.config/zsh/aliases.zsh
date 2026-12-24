@@ -37,7 +37,9 @@ alias t="task"
 # Remove any existing `l` alias (common-aliases defines one) before defining mine.
 alias l >/dev/null 2>&1 && unalias l
 
-if has eza; then
+# Only with a terminal on stdin: a bare `eza` reads file names from any other
+# stdin, and coding agents' stdin never closes, so their `ls` would hang forever.
+if has eza && [[ -t 0 ]]; then
   alias ls="eza"
   alias l="eza -la"
 else
