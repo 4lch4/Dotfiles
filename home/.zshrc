@@ -88,6 +88,11 @@ has zoxide && eval "$(zoxide init zsh)"
 source "$ZSH_CFG_DIR/functions.zsh"
 source "$ZSH_CFG_DIR/aliases.zsh"
 
+# Coding agents write bash-style commands such as `gh api repos/x/y/pulls?state=all`
+# and `grep --include=*.md`. Without a terminal, pass a pattern that matches
+# nothing through unchanged, as bash does, instead of aborting the command.
+[[ -t 0 ]] || unsetopt nomatch
+
 # Per-machine overrides.
 [[ -f "$ZSH_CFG_DIR/local.zsh" ]] && source "$ZSH_CFG_DIR/local.zsh"
 
